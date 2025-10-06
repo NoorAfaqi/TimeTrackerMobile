@@ -1,0 +1,65 @@
+// Example Vue.js configuration for Cordova integration
+// Copy this file to vue.config.js in your vue-app directory and customize as needed
+
+module.exports = {
+  // Important: Use relative path for Cordova
+  publicPath: './',
+  
+  // Output directory (will be copied to www)
+  outputDir: 'dist',
+  
+  // Assets directory
+  assetsDir: 'static',
+  
+  // Disable filename hashing for easier debugging
+  filenameHashing: false,
+  
+  // Source map for debugging
+  productionSourceMap: false,
+  
+  // Development server configuration
+  devServer: {
+    port: 8080,
+    host: 'localhost',
+    https: false,
+    open: true,
+    overlay: {
+      warnings: false,
+      errors: true
+    }
+  },
+  
+  // Webpack configuration
+  configureWebpack: {
+    // Add any webpack configuration here
+    resolve: {
+      alias: {
+        '@': require('path').resolve(__dirname, 'src')
+      }
+    }
+  },
+  
+  // CSS configuration
+  css: {
+    // Enable CSS source maps in development
+    sourceMap: process.env.NODE_ENV === 'development',
+    
+    // Extract CSS in production
+    extract: process.env.NODE_ENV === 'production'
+  },
+  
+  // PWA configuration (if using PWA plugin)
+  pwa: {
+    name: 'TimeTracker',
+    themeColor: '#4DBA87',
+    msTileColor: '#000000',
+    appleMobileWebAppCapable: 'yes',
+    appleMobileWebAppStatusBarStyle: 'black',
+    
+    // Configure workbox
+    workboxPluginMode: 'InjectManifest',
+    workboxOptions: {
+      swSrc: 'src/sw.js'
+    }
+  }
+};

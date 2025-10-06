@@ -1,0 +1,29 @@
+{
+  "name": "timetracker-mobile",
+  "displayName": "TimeTracker Mobile",
+  "version": "1.0.0",
+  "description": "Time Tracker Mobile App built with Vue.js and Cordova",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build:vue": "node build-vue-cordova.js",
+    "build:android": "npm run build:vue && cordova build android",
+    "run:android": "npm run build:vue && cordova run android",
+    "serve:android": "npm run build:vue && cordova serve android",
+    "clean": "cordova clean android",
+    "prepare": "npm run build:vue",
+    "dev:vue": "cd vue-app && npm run dev",
+    "dev:android": "npm run build:vue && cordova run android --device"
+  },
+  "keywords": [
+    "ecosystem:cordova"
+  ],
+  "author": "Apache Cordova Team",
+  "license": "Apache-2.0",
+  "cordova": {
+    "platforms": []
+  },
+  "devDependencies": {
+    "cordova-android": "^14.0.1"
+  }
+}
